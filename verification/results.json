@@ -1,0 +1,171 @@
+{
+  "repo": "uas-mission-autonomy",
+  "commit": "d9badca79a92",
+  "generated": "2026-12-18T09:16:28+00:00",
+  "results": [
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_c2_001_state_rate",
+      "measured": {
+        "min_state_rate_hz_per_10s_window": 1.7
+      },
+      "requirements": [
+        "SYS-C2-001"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_c2_002_link_loss_detection",
+      "measured": {
+        "ground_detect_s": 4.0,
+        "air_detect_s": 4.0
+      },
+      "requirements": [
+        "SYS-C2-002"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_c2_003_command_retry",
+      "measured": {
+        "transmissions_before_failed": 4
+      },
+      "requirements": [
+        "SYS-C2-003"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_c2_004_three_aircraft",
+      "measured": {
+        "aircraft_supervised": 3
+      },
+      "requirements": [
+        "SYS-C2-004"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_c2_005_alerting",
+      "measured": {
+        "max_alert_latency_s": 0.0
+      },
+      "requirements": [
+        "SYS-C2-005"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_c2_006_sequence_filtering",
+      "measured": {
+        "stale_messages_discarded": 2
+      },
+      "requirements": [
+        "SYS-C2-006"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_001_cross_track",
+      "measured": {
+        "max_xte_m_15mps_crosswind": 24.423
+      },
+      "requirements": [
+        "SYS-MA-001"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_002_lost_link_rally_then_rtl",
+      "measured": {
+        "lost_link_trigger_s": 30.1,
+        "rally_wait_s": 120.0
+      },
+      "requirements": [
+        "SYS-MA-002"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_003_link_recovery_hold",
+      "measured": {
+        "autonomous_resumes": 0
+      },
+      "requirements": [
+        "SYS-MA-003"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_004_nav_degraded",
+      "measured": {
+        "notify_latency_s": 0.2
+      },
+      "requirements": [
+        "SYS-MA-004"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_005_low_energy_rtl",
+      "measured": {
+        "energy_at_landing_wh": 31.0438,
+        "energy_at_landing_fraction": 0.0078
+      },
+      "requirements": [
+        "SYS-MA-005"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_006_detection_orbit_and_report",
+      "measured": {
+        "report_latency_s": 0.2,
+        "orbit_radius_mean_m": 182.6754
+      },
+      "requirements": [
+        "SYS-MA-006"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_007_geofence_all_modes",
+      "measured": {
+        "min_true_distance_to_nfz_m": 188.3856
+      },
+      "requirements": [
+        "SYS-MA-007"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_008_priority_order",
+      "measured": {
+        "behaviors_in_priority_order": 8
+      },
+      "requirements": [
+        "SYS-MA-008"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_ma_009_operator_override",
+      "measured": {
+        "commands_acknowledged": 6
+      },
+      "requirements": [
+        "SYS-MA-009"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "tests/test_requirements.py::test_sys_mp_007_plan_ingest",
+      "measured": {
+        "plans_ingested": 3
+      },
+      "requirements": [
+        "SYS-MP-007"
+      ],
+      "outcome": "passed"
+    }
+  ]
+}
