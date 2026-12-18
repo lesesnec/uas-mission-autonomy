@@ -80,7 +80,7 @@ FAILED.
 |---|---|---|
 | SYS-MA-001 cross-track ≤ 50 m | 15 m/s crosswind | 24 m |
 | SYS-MA-010 fly planned silence windows | TERN-3 full mission | 20 windows flown, 0 false alarms |
-| SYS-MP-008 energy prediction ≤ 5 % error | planner vs. simulator, with and without wind | see results.json |
+| SYS-MP-008 energy prediction ≤ 5 % error | planner vs. simulator, with and without wind | 1.3 % worst case |
 | SYS-MA-002 lost link → rally → RTL | permanent outage | trigger at 30.1 s, waits 120.0 s |
 | SYS-MA-004 notify ≤ 2 s on nav degraded | GNSS jammed | 0.2 s |
 | SYS-MA-007 never enter a no-fly zone | 7 runs covering every mode | closest approach 188 m |
