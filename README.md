@@ -18,6 +18,8 @@ from concept to a verified design:
 *Three aircraft fly a full coastal mission. TERN-3 (bottom) flies twenty planned
 radio-silence windows beyond the 50 km range and still finishes its search.*
 
+**[Design memo](docs/DESIGN_MEMO.md)**: a one-page summary of the problem, key decisions, alternatives I rejected, what I tested, and what I would do next.
+
 **Headline results**
 * **300 randomized fault-injection missions, 8 safety properties, 0 failures.**
   The campaign found a real geofence bug in strong wind before it was fixed
