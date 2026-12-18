@@ -1,32 +1,35 @@
-# Design Memo: Mission Autonomy and C2 for a SAR Drone Fleet
+### Design Memo: Mission Autonomy and Command and Control
 
-Author: Christiane Lesesne · December 2026
+**Author:** Christiane Lesesne<br>
+**Date:** December 2026<br>
+**Repository:** uas-mission-autonomy (Mission Autonomy and C2 functions)
 
-## 1. Problem
+#### 1. Problem
 
-Once a drone launches, it has to fly its search plan and react safely when things go wrong: the radio link drops, GPS is jammed, the battery runs low, the wind picks up, or the operator sends a new command. Its behavior in those moments has to be predictable, because an operator who can't tell what the aircraft will do can't supervise it safely. This repo is the Mission Autonomy and Command & Control (C2) functions from the system design in [`sar-uas-mbse`](https://github.com/lesesnec/sar-uas-mbse). It verifies 17 of the 24 system requirements in closed-loop simulation.
+Once a drone launches, it has to fly its plan and respond sensibly when conditions change. The radio link can drop, GPS can be jammed, the battery can run lower than expected, wind can pick up, and the operator can send new commands at any time. What matters most is that the aircraft's response is predictable. An operator who can't anticipate what the drone will do next can't supervise it safely.
 
-## 2. Key decisions
+This repository implements the Mission Autonomy and Command and Control functions from the system design in [sar-uas-mbse](https://github.com/lesesnec/sar-uas-mbse). It verifies 17 of the 24 system requirements through closed-loop simulation.
 
-- **A behavior tree with a fixed priority order.** The root is a fallback whose children are in exactly the order requirement SYS-MA-008 specifies: operator abort, low energy, degraded navigation, lost link, operator hold, detection confirmation, and finally mission execution. Anyone can read the tree and know which behavior wins.
-- **The geofence sits above everything.** Every course command from every behavior passes through a predictive geofence filter, so no behavior, not even a contingency, can fly into a no-fly zone.
-- **Requirement values are named constants tied to requirement IDs.** For example, `LOST_LINK_TRIGGER_S = 30.0  # SYS-MA-002`. Tests are tagged with the same IDs and measure what the aircraft actually did.
-- **A realistic link, not a perfect one.** The C2 simulator models latency, dropped messages, outages, range limits, sequence numbers and retries, so contingency logic is tested against messy conditions.
-- **Random fault injection, not just scripted tests.** A campaign runs 300 random missions (wind, link outages, GPS jamming, low energy, operator commands) and checks 8 safety properties in every run. It reports a 95 % confidence bound on the failure rate.
+#### 2. Key decisions
 
-## 3. Alternatives rejected
+The decision logic is a behavior tree with a fixed priority order, taken directly from requirement SYS-MA-008. Operator abort comes first, followed by low energy, degraded navigation, lost link, operator hold, detection confirmation and, last, normal mission execution. Anyone reading the tree can tell which behavior wins in a conflict. Above all of it sits a predictive geofence. Every course command passes through it, so no behavior, including an emergency one, can steer the aircraft into restricted airspace.
 
-- **A finite-state machine only.** It is common and simple, but with seven competing behaviors the number of transitions grows fast and the priority order becomes hard to audit. The behavior tree makes the order explicit, and a separate mode reporter still gives the operator clear state names.
-- **Only scripted scenario tests.** Those tests passed, but they only covered the conditions they were written for. The random campaign found a geofence bug that no scripted test caught (F-5 below).
-- **Abort on any link loss.** This is the safest-looking rule, but it meant one aircraft could never finish searching the part of its area that lay beyond radio range (F-2).
+Requirement values appear in the code as named constants labeled with their requirement IDs, such as the 30-second lost-link trigger for SYS-MA-002. The tests carry the same IDs and measure what the simulated aircraft actually did, rather than what the code intended. I also made the simulated radio link deliberately imperfect. It has latency, dropped messages, outages, range limits and retries, so the contingency logic gets tested under realistic conditions instead of ideal ones.
 
-## 4. What I tested and found
+Beyond scripted scenarios, a fault-injection campaign flies 300 randomized missions with random wind, link outages, GPS jamming, low batteries and operator commands. It checks eight safety properties in every run and reports a 95 percent confidence bound on the failure rate.
 
-- **Changing a requirement value in code (Experiment 2).** I changed `LOST_LINK_TRIGGER_S` from `30.0` to `10.0` in `autonomy/executive.py`. The SYS-MA-002 test failed right away (`assert 30.0 < 10.099…`). In the lost-link scenario, the aircraft switched to LOST_LINK at 609 s instead of 629 s. An undocumented "tweak" is caught by verification, and in `sar-uas-mbse` that evidence would turn SYS-MA-002 from VERIFIED to FAILED.
-- **Five integration findings.** F-1: the link flapped at the edge of range and produced 274 alerts in one mission, which I fixed by holding at the rally point. F-2: two correct requirements contradicted each other, which led to planned link-loss windows (CP-001). F-3: crosswind pushed the aircraft off its track, which I fixed with wind feed-forward. F-4: the energy margin left only 31 Wh at landing, so a 200 Wh floor was added. F-5: the geofence in strong wind, below.
-- **F-5, found by the campaign.** In 2 of 300 random missions, an aircraft holding near a no-fly zone in 10–12 m/s wind drifted into it. The geofence looked ahead at airspeed instead of ground speed, and the rally point was too close to the zone for a holding orbit. I fixed it in both functions (defense in depth): a wind-aware geofence in autonomy and a 300 m holding clearance in the planner. On the same 300 random seeds, the old version fails 2/300 and the fixed version passes 300/300.
+#### 3. Alternatives considered
 
-## 5. What I'd do next
+A finite-state machine is the more traditional approach and works well for a handful of modes. With seven competing behaviors, though, the number of transitions grows quickly and the priority order becomes hard to audit. The behavior tree keeps that order explicit, and a separate mode reporter still gives the operator clear state names. I also could have relied on scripted tests alone. They all passed, but they only exercised the conditions they were written for, and the randomized campaign later found a bug none of them caught. Finally, I considered treating any loss of link as a reason to abort. That looks like the safest rule, but it meant one aircraft could never finish the part of its area that lay beyond radio range.
 
-- Run thousands of campaign missions in parallel to tighten the failure-rate bound (300 clean runs only proves it is below 1.3 %).
-- Add multi-aircraft coordination, such as reassigning a lost aircraft's search area to the others, and test against a higher-fidelity flight model.
+#### 4. What I tested and found
+
+As a check on the verification approach, I changed the lost-link trigger in the code from 30 seconds to 10 without changing the requirement. The SYS-MA-002 test failed immediately. In the lost-link scenario, the aircraft entered its contingency mode at 609 seconds instead of 629. An undocumented tweak like that gets caught right away, and in the systems baseline the failed evidence would change the requirement's status from verified to failed.
+
+Simulation turned up five integration findings. At the edge of radio range, the link flapped on and off and generated 274 alerts in a single mission, which I fixed by having the aircraft hold at its rally point after the link returns. Two requirements that were each reasonable turned out to conflict, which led to planned link-loss windows through change proposal CP-001. Crosswind pushed aircraft off their tracks until I added wind feed-forward to the guidance. The original low-energy margin left only 31 Wh at landing, so a fixed 200 Wh floor was added.
+
+The fifth finding came from the randomized campaign. In 2 of 300 missions, an aircraft holding near a no-fly zone in 10 to 12 m/s of wind drifted into it. The geofence had been looking ahead based on airspeed rather than ground speed, and the rally point sat too close to the zone for a holding orbit. I fixed it in both places: the geofence now accounts for wind, and the planner leaves a 300-meter holding clearance. On the same 300 random seeds, the old version fails twice and the fixed version passes every run.
+
+#### 5. Next steps
+
+Three hundred clean runs only show that the failure rate is below about 1.3 percent, so the next step would be running thousands of missions in parallel to tighten that bound. I would also add coordination between aircraft, such as reassigning a lost aircraft's area to the rest of the fleet, and test against a higher-fidelity flight model.
