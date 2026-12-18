@@ -46,6 +46,8 @@ class StateReport(Message):
     energy_wh: float
     link_quality: float
     est_err: float
+    planned_silence: bool = False  # inside a planned link-loss window (SYS-MA-010)
+    silence_remaining_s: float = 0.0
 
 
 @dataclass
@@ -212,6 +214,7 @@ class VehicleTrack:
     link: str = "OK"
     state_rx_times: list[float] = field(default_factory=list)
     link_events: list[tuple[float, str, float]] = field(default_factory=list)  # (t, OK|LOST, last_hb)
+    silence_deadline: float | None = None
 
 
 class GroundC2:
@@ -226,6 +229,7 @@ class GroundC2:
         self.commands: list[TrackedCommand] = []
         self.alerts: list[Alert] = []
         self.detections: list[tuple[float, str, DetectionReport]] = []
+        self.events: list[tuple[float, str, str]] = []  # informational, not operator alerts
         self._next_hb = 0.0
         self._out: dict[str, list[Message]] = defaultdict(list)
 
@@ -275,14 +279,30 @@ class GroundC2:
     def update(self, t: float) -> dict[str, list[Message]]:
         for v, tr in self.fleet.items():
             lost = (t - tr.last_hb) >= LINK_TIMEOUT_S
+            st = tr.last_state
+            planned = st is not None and st.planned_silence
             if lost and tr.link == "OK":
                 tr.link = "LOST"
                 tr.link_events.append((t, "LOST", tr.last_hb))
-                self._alert(t, v, "LINK_LOST", f"no heartbeat for {t - tr.last_hb:.1f} s", tr.last_hb, t)
+                if planned:
+                    # Expected: the aircraft announced a planned window. Inform, don't alarm,
+                    # unless it stays silent 30 s past the end it announced (HAZ-06).
+                    tr.silence_deadline = st.t + st.silence_remaining_s + 30.0
+                    self.events.append((t, v, f"planned silence, expect contact by t={tr.silence_deadline:.0f}s"))
+                else:
+                    tr.silence_deadline = None
+                    self._alert(t, v, "LINK_LOST", f"no heartbeat for {t - tr.last_hb:.1f} s", tr.last_hb, t)
+            elif lost and tr.silence_deadline is not None and t > tr.silence_deadline:
+                self._alert(t, v, "LINK_LOST", "planned silence overran", tr.last_hb, t)
+                tr.silence_deadline = None
             elif not lost and tr.link == "LOST":
                 tr.link = "OK"
                 tr.link_events.append((t, "OK", tr.last_hb))
-                self._alert(t, v, "LINK_OK", "heartbeat resumed", tr.last_hb, t)
+                if tr.silence_deadline is not None:
+                    self.events.append((t, v, "contact regained after planned silence"))
+                    tr.silence_deadline = None
+                else:
+                    self._alert(t, v, "LINK_OK", "heartbeat resumed", tr.last_hb, t)
 
         for tc in self.commands:
             if tc.status != "PENDING":

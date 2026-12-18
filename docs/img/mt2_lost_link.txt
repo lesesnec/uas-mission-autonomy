@@ -1,7 +1,7 @@
 # MT-2 lost link: link lost at 600 s and never regained - rally point, 120 s wait, return to launch
 
-TERN-1: TRANSIT@0s -> LOST_LINK@629s -> RTL@1511s -> LANDED@2886s
-    energy left 3564 Wh, min distance to no-fly zone 195 m, geofence interventions 0
+TERN-1: TRANSIT@0s -> LOST_LINK@629s -> RTL@1511s -> LANDED@2887s
+    energy left 3489 Wh, min distance to no-fly zone 198 m, geofence interventions 0
 GCS alerts:
   t=  603.2s TERN-1  LINK_LOST       no heartbeat for 4.0 s
 Commands:

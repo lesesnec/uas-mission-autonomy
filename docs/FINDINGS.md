@@ -1,15 +1,16 @@
 # Integration findings
 
-These are problems the closed-loop simulation found that the requirements and
-the design review did not catch. Each one is reproducible from a scenario file
-in `scenarios/`.
+These are problems the closed-loop simulation and the Monte Carlo campaign
+found that the requirements and the design review did not catch. Each one can
+be reproduced from a scenario file in `scenarios/` or a campaign seed.
 
 | ID | Finding | Severity | Status |
 |---|---|---|---|
 | F-1 | Holding where the link came back causes link flapping and an alert storm | High | **Fixed** (design change) |
-| F-2 | Planner allows out-of-range search legs, but autonomy treats leaving range as a contingency | High | **Open**. Change proposal CP-001 |
+| F-2 | Planner allows out-of-range search legs, but autonomy treats leaving range as a contingency | High | **Closed** in rev C (CP-001: planned link-loss windows) |
 | F-3 | A steady crosswind leaves a cross-track offset that breaks SYS-MA-001 above ~9 m/s | High | **Fixed** (wind feed-forward) |
-| F-4 | The 10 % low-energy margin is too small in absolute terms when power draw is high | Medium | **Open**. Change proposal CP-002 |
+| F-4 | The 10 % low-energy margin is too small in absolute terms when power draw is high | Medium | **Closed** in rev C (CP-002: 200 Wh floor) |
+| F-5 | In strong wind the geofence looked too short a distance ahead, and the rally point sat too close to a zone to loiter safely | High | **Fixed**: found by the fault-injection campaign |
 
 ---
 
@@ -58,6 +59,24 @@ did.
 Recommendation: **B**, with a maximum planned silence of 10 min. This changes
 SYS-MP-005, SYS-MA-002 and ICD-002.
 
+**Disposition (rev C): option B was implemented end to end.**
+1. Requirements: SYS-MP-005 and SYS-MA-002 were modified and SYS-MA-010 was
+   added. `sar-uas-mbse/tools/impact.py` listed every model element, interface
+   and test the change touched.
+2. Interface: ICD-002 v1.1 adds `plannedLinkLoss`.
+3. Planner: it splits legs exactly where they cross the range circle, groups
+   the out-of-range legs into windows, and searches track angles for one that
+   keeps every window under 600 s. With tracks along the long axis, TERN-3
+   would have been silent for **44 min** in one stretch. With N–S tracks, its
+   longest silence is **3.8 min**.
+4. Autonomy: the lost-link timer is suspended inside a declared window. It
+   starts when the window ends or overruns. The aircraft tells the ground
+   station before going silent, so the operator gets an informational event,
+   not a LINK_LOST alarm.
+
+Result: TERN-3 now completes its full search and lands
+(`test_sys_ma_010_planned_link_loss`).
+
 ## F-3 Crosswind cross-track error
 
 **Seen in:** `mt1_nominal_detection.yaml` (15 m/s crosswind).
@@ -91,3 +110,35 @@ meets the requirement, but a single go-around on landing would use up the margin
 
 **Change proposal CP-002:** change the trigger to
 `RTL energy × 1.10 + 200 Wh` (a fixed floor of 5 % of capacity).
+
+**Disposition (rev C):** implemented. In the same high-drag case, the aircraft
+now lands with **231 Wh**.
+
+## F-5 Geofence in strong wind
+
+**Found by:** the Monte Carlo fault-injection campaign
+([docs/campaign.md](campaign.md)). No scripted scenario caught it.
+
+In 2 of 300 randomized missions (seeds 1007 and 1204), an aircraft
+loitering near a no-fly zone in a 10–12 m/s wind drifted into the zone. Two
+causes combined:
+
+1. The geofence projected the course ahead at *airspeed* (25 m/s). Downwind,
+   the aircraft covers up to 37 m/s of ground and turns on a wider circle, so
+   the check looked too short a distance ahead.
+2. The planner placed rally points 200 m from a zone's buffer. That is fine for
+   a waypoint but not for a 200 m-radius holding orbit.
+
+**Fixes (defense in depth, one in each function):**
+* Mission Autonomy: the geofence projects ahead at airspeed + estimated wind,
+  and adds the extra turn radius at that ground speed to its margin.
+* Mission Planning: rally points must leave room for a holding orbit (300 m
+  past the buffered zone).
+
+**Evidence:** on the same 300 seeds, the old geofence (`--legacy-geofence`)
+fails 2/300 times. The fixed one passes 300/300. A Wilson 95 % bound puts the
+incursion rate below 1.3 %, and more runs tighten that bound.
+
+**Lesson:** tests at the requirement level used the conditions they were
+written for. Random combinations (wind × loiter location × contingency) are
+what exposed the gap.

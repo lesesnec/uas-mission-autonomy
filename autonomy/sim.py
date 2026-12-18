@@ -33,6 +33,7 @@ class Sample:
     energy_wh: float
     est_err: float
     link_ok: bool
+    lost_for: float = 0.0  # seconds without link, as Mission Autonomy counts it (planned windows excluded)
 
 
 @dataclass
@@ -157,7 +158,8 @@ class Simulation:
                 e, along, length = guidance.cross_track(v.pos, *seg)
                 tr.xte.append((self.t, abs(e), min(along, length - along)))
         if not tr.samples or self.t - tr.samples[-1].t >= 1.0 - 1e-9:
-            tr.samples.append(Sample(self.t, v.pos, v.est, ma.bb.mode, v.energy_wh, v.est_err, ma.c2.link_ok))
+            tr.samples.append(Sample(self.t, v.pos, v.est, ma.bb.mode, v.energy_wh, v.est_err, ma.c2.link_ok,
+                                     ma.link_lost_for(self.t)))
 
     # ------------------------------------------------------------------ queries
     def modes(self, vid: str) -> list[tuple[float, str, str]]:

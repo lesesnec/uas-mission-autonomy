@@ -1,10 +1,10 @@
 # MT-1 nominal search + detection: 15 m/s crosswind; person in water early in TERN-1's pattern; operator resumes after hand-off
 
 TERN-1: TRANSIT@0s -> SEARCH@790s -> CONFIRM@1558s -> SEARCH@2300s
-    energy left 3675 Wh, min distance to no-fly zone 195 m, geofence interventions 0
+    energy left 3600 Wh, min distance to no-fly zone 200 m, geofence interventions 0
 GCS alerts:
-  t= 1558.6s TERN-1  DETECTION       conf 0.90
-  t= 1558.6s TERN-1  MODE            SEARCH->CONFIRM (DETECTION)
+  t= 1558.5s TERN-1  DETECTION       conf 0.84
+  t= 1558.5s TERN-1  MODE            SEARCH->CONFIRM (DETECTION)
 Commands:
   RESUME -> TERN-1 at 2300s: ACKED after 1 tx
 

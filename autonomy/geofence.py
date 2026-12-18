@@ -104,6 +104,7 @@ class Geofence:
         self.horizon_s = horizon_s
         self.union = unary_union(zones) if zones else None
         self.interventions = 0
+        self.turn_margin = True
 
     def _violates(self, pos: XY, course: float, reach: float, inflate: float) -> bool:
         end = (pos[0] + reach * math.cos(course), pos[1] + reach * math.sin(course))
@@ -113,7 +114,9 @@ class Geofence:
         """Return a safe course and whether the geofence had to intervene."""
         if self.union is None:
             return course, False
-        inflate = self.margin_m + pos_error
+        # Margin grows with the turn radius at this ground speed (15 deg/s turn rate).
+        turn_radius = speed / math.radians(15)
+        inflate = self.margin_m + pos_error + (max(0.0, turn_radius - 95.0) if self.turn_margin else 0.0)
         reach = speed * self.horizon_s
         if not self._violates(pos, course, reach, inflate):
             return course, False

@@ -198,9 +198,61 @@ def test_sys_ma_005_low_energy_rtl(measure):
     landed = s.first_mode_time("TERN-1", "LANDED")
     assert landed is not None
     reserve = ma.v.energy_wh / ma.v.p.usable_energy_wh
-    assert ma.v.energy_wh > 0
+    # Rev C (CP-002): the 200 Wh floor means it lands with real reserve, not 31 Wh.
+    assert ma.v.energy_wh > 150
     measure("energy_at_landing_wh", ma.v.energy_wh)
     measure("energy_at_landing_fraction", reserve)
+
+
+@pytest.mark.req("SYS-MA-010")
+def test_sys_ma_010_planned_link_loss(measure):
+    """TERN-3's search extends beyond radio range. Rev B: it abandoned the search (F-2).
+    Rev C: it flies the declared windows, finishes the search and lands, and the
+    operator sees informational events rather than LINK_LOST alarms."""
+    s = Simulation.from_plans([PLANS / "coastal_a-TERN-3.json"], seed=1, dt=0.2)
+    ma = s.autonomy["TERN-3"]
+    assert ma.plan.link_windows, "plan declares no windows"
+    s.run(15500)
+    seq = [m for _, m, _ in s.modes("TERN-3")]
+    assert "LOST_LINK" not in seq
+    assert seq[-2:] == ["RTL", "LANDED"]
+    assert s.modes("TERN-3")[-2][2] == "NOMINAL"  # search completed, not aborted
+    silences = [lo for _, lo, _ in s.gcs.fleet["TERN-3"].link_events if lo == "LOST"]
+    assert len(silences) >= 10  # it really was out of contact, repeatedly
+    assert not [a for a in s.gcs.alerts if a.kind == "LINK_LOST"]
+    assert not ma._window_overrun
+    # The timer still protects the aircraft: link goes down as it enters its first window
+    # and never comes back. No contingency during the window; LOST_LINK 30 s after it ends.
+    s2 = Simulation.from_plans([PLANS / "coastal_a-TERN-3.json"], seed=1, dt=0.2)
+    ma2 = s2.autonomy["TERN-3"]
+    while not ma2.in_planned_window:
+        s2.step()
+    s2.links["TERN-3"].outages.append((s2.t, 1e9))
+    while ma2.in_planned_window:
+        s2.step()
+    window_end = ma2._silence_end_t
+    s2.run(200)
+    t_ll = s2.first_mode_time("TERN-3", "LOST_LINK")
+    assert t_ll is not None and 30.0 < t_ll - window_end <= 30.6
+    measure("planned_windows_flown", len(silences))
+    measure("lost_link_alarms", 0)
+
+
+@pytest.mark.req("SYS-MP-008")
+def test_sys_mp_008_energy_prediction_matches_sim(measure):
+    """Planner's wind-aware prediction vs. energy actually consumed in closed loop."""
+    worst = 0.0
+    for p in (PLANS.parent / "coastal_a_wind" / "coastal_a_wind-TERN-1.json", PLANS / "coastal_a-TERN-1.json"):
+        s = Simulation.from_plans([p], seed=1, dt=0.2)
+        ma = next(iter(s.autonomy.values()))
+        s.set_wind(*ma.plan.forecast_wind)
+        s.run(18000)
+        assert ma.v.landed
+        used = ma.v.p.usable_energy_wh - ma.v.energy_wh
+        err = abs(ma.plan.predicted_energy_wh - used) / used
+        assert err <= 0.05, f"{p.name}: predicted {ma.plan.predicted_energy_wh:.0f} Wh, used {used:.0f} Wh"
+        worst = max(worst, err)
+    measure("max_energy_prediction_error", worst)
 
 
 @pytest.mark.req("SYS-MA-006")

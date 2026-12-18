@@ -1,6 +1,6 @@
 {
  "icd": "ICD-002",
- "version": "1.0",
+ "version": "1.1",
  "header": {
   "senderId": "GCS-1",
   "seq": 1,
@@ -23,8 +23,8 @@
   },
   {
    "seq": 1,
-   "lat": 50.2497733,
-   "lon": -4.5709883,
+   "lat": 50.2497905,
+   "lon": -4.5709233,
    "alt_m": 120.0,
    "legType": "TRANSIT"
   },
@@ -226,8 +226,8 @@
   },
   {
    "seq": 30,
-   "lat": 50.2497733,
-   "lon": -4.5709883,
+   "lat": 50.2497905,
+   "lon": -4.5709233,
    "alt_m": 120.0,
    "legType": "RETURN"
   },
@@ -318,6 +318,11 @@
    ]
   ]
  ],
+ "plannedLinkLoss": [],
+ "forecastWind": {
+  "east_mps": 0.0,
+  "north_mps": 0.0
+ },
  "constraints": {
   "nfzBuffer_m": 200.0,
   "linkRange_m": 50000.0,
@@ -325,10 +330,10 @@
   "energyReserveFraction": 0.2
  },
  "predicted": {
-  "distance_m": 328781.1,
-  "duration_s": 13151.2,
-  "energy_Wh": 1812.9,
-  "energyFraction": 0.4532,
+  "distance_m": 328783.3,
+  "duration_s": 13151.3,
+  "energy_Wh": 1811.8,
+  "energyFraction": 0.4529,
   "coverageFraction": 0.9998,
   "outOfLinkLegs": []
  }

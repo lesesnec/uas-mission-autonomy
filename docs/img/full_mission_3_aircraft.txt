@@ -1,20 +1,20 @@
-# Full mission, 3 aircraft: coastal_a end to end - shows finding F-2 (TERN-3's planned out-of-range legs trigger lost-link)
+# Full mission, 3 aircraft: coastal_a end to end, rev C - TERN-3 flies its planned radio-silence windows and completes the search (F-2 closed)
 
 TERN-1: TRANSIT@0s -> SEARCH@1226s -> RTL@11633s -> LANDED@13111s
-    energy left 2286 Wh, min distance to no-fly zone 194 m, geofence interventions 0
-TERN-2: TRANSIT@0s -> SEARCH@1487s -> CONFIRM@5969s -> SEARCH@6300s -> RTL@12996s
-    energy left 2250 Wh, min distance to no-fly zone 138 m, geofence interventions 178
-TERN-3: TRANSIT@0s -> SEARCH@1824s -> LOST_LINK@8185s -> HOLD@8205s
-    energy left 2250 Wh, min distance to no-fly zone 149 m, geofence interventions 11
+    energy left 2211 Wh, min distance to no-fly zone 199 m, geofence interventions 0
+TERN-2: TRANSIT@0s -> SEARCH@1487s -> CONFIRM@5967s -> SEARCH@6300s -> RTL@13000s -> LANDED@14811s
+    energy left 1999 Wh, min distance to no-fly zone 150 m, geofence interventions 165
+TERN-3: TRANSIT@0s -> SEARCH@2096s -> RTL@12338s -> LANDED@14204s
+    energy left 2074 Wh, min distance to no-fly zone 179 m, geofence interventions 47
 GCS alerts:
-  t= 5969.0s TERN-2  DETECTION       conf 0.86
-  t= 5969.0s TERN-2  MODE            SEARCH->CONFIRM (DETECTION)
-  t= 8159.2s TERN-3  LINK_LOST       no heartbeat for 4.0 s
-  t= 8205.4s TERN-3  LINK_OK         heartbeat resumed
-  t= 8205.4s TERN-3  MODE            LOST_LINK->HOLD (LINK_REGAINED)
+  t= 5966.8s TERN-2  DETECTION       conf 0.95
+  t= 5966.8s TERN-2  MODE            SEARCH->CONFIRM (DETECTION)
   t=11633.4s TERN-1  MODE            SEARCH->RTL (NOMINAL)
-  t=12996.2s TERN-2  MODE            SEARCH->RTL (NOMINAL)
+  t=12338.2s TERN-3  MODE            SEARCH->RTL (NOMINAL)
+  t=13000.6s TERN-2  MODE            SEARCH->RTL (NOMINAL)
   t=13111.0s TERN-1  MODE            RTL->LANDED (MISSION_COMPLETE)
+  t=14204.2s TERN-3  MODE            RTL->LANDED (MISSION_COMPLETE)
+  t=14811.0s TERN-2  MODE            RTL->LANDED (MISSION_COMPLETE)
 Commands:
   RESUME -> TERN-2 at 6300s: ACKED after 1 tx
 

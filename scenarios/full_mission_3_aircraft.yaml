@@ -1,10 +1,10 @@
 name: Full mission, 3 aircraft
-description: coastal_a end to end - shows finding F-2 (TERN-3's planned out-of-range legs trigger lost-link)
+description: coastal_a end to end, rev C - TERN-3 flies its planned radio-silence windows and completes the search (F-2 closed)
 plans:
   - plans/coastal_a/coastal_a-TERN-1.json
   - plans/coastal_a/coastal_a-TERN-2.json
   - plans/coastal_a/coastal_a-TERN-3.json
-duration_s: 14000
+duration_s: 15500
 dt: 0.2
 seed: 1
 targets:

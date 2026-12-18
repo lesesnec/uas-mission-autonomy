@@ -23,6 +23,7 @@ class VehicleParams:
     max_turn_rate: float = math.radians(15)  # rad/s -> ~95 m turn radius
     cruise_power_w: float = 450.0
     usable_energy_wh: float = 4000.0
+    takeoff_energy_wh: float = 75.0  # vertical take-off + transition
     landing_energy_wh: float = 75.0  # transition + vertical landing
     nominal_pos_error_m: float = 5.0
     denied_error_growth_mps: float = 2.0  # reported EHPE growth without GNSS (conservative)
@@ -52,6 +53,7 @@ class Vehicle:
     est_vel: XY = (0.0, 0.0)  # GNSS ground velocity (held at last good value when denied)
     rng: random.Random = field(default_factory=lambda: random.Random(0))
     _drift_dir: float = 0.0
+    _airborne: bool = False
 
     def __post_init__(self):
         if self.energy_wh is None:
@@ -78,6 +80,9 @@ class Vehicle:
     def step(self, dt: float, course_cmd: float) -> None:
         if self.landed:
             return
+        if not self._airborne:
+            self.energy_wh -= self.p.takeoff_energy_wh
+            self._airborne = True
         err = wrap(course_cmd - self.heading)
         max_d = self.p.max_turn_rate * dt
         self.heading = wrap(self.heading + max(-max_d, min(max_d, err))

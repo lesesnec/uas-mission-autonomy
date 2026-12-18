@@ -1,0 +1,340 @@
+{
+ "icd": "ICD-002",
+ "version": "1.1",
+ "header": {
+  "senderId": "GCS-1",
+  "seq": 1,
+  "timestamp": 0.0
+ },
+ "planId": "coastal_a_wind-TERN-1",
+ "vehicleId": "TERN-1",
+ "launch": {
+  "lat": 50.33,
+  "lon": -4.63,
+  "alt_m": 0
+ },
+ "waypoints": [
+  {
+   "seq": 0,
+   "lat": 50.33,
+   "lon": -4.63,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 1,
+   "lat": 50.2497905,
+   "lon": -4.5709233,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 2,
+   "lat": 50.0670505,
+   "lon": -4.5029038,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 3,
+   "lat": 50.0572828,
+   "lon": -4.6711896,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 4,
+   "lat": 50.0479938,
+   "lon": -4.7565501,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 5,
+   "lat": 50.0627515,
+   "lon": -4.5022915,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 6,
+   "lat": 50.0584525,
+   "lon": -4.5016792,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 7,
+   "lat": 50.0436779,
+   "lon": -4.7562281,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 8,
+   "lat": 50.0393621,
+   "lon": -4.7559061,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 9,
+   "lat": 50.0541535,
+   "lon": -4.5010669,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 10,
+   "lat": 50.0498545,
+   "lon": -4.5004546,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 11,
+   "lat": 50.0350462,
+   "lon": -4.7555841,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 12,
+   "lat": 50.0307303,
+   "lon": -4.7552621,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 13,
+   "lat": 50.0455554,
+   "lon": -4.4998423,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 14,
+   "lat": 50.0412564,
+   "lon": -4.49923,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 15,
+   "lat": 50.0264145,
+   "lon": -4.7549401,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 16,
+   "lat": 50.0220986,
+   "lon": -4.7546181,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 17,
+   "lat": 50.0369574,
+   "lon": -4.4986177,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 18,
+   "lat": 50.0326584,
+   "lon": -4.4980053,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 19,
+   "lat": 50.0177828,
+   "lon": -4.7542961,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 20,
+   "lat": 50.0134669,
+   "lon": -4.7539742,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 21,
+   "lat": 50.0283594,
+   "lon": -4.497393,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 22,
+   "lat": 50.0240604,
+   "lon": -4.4967807,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 23,
+   "lat": 50.009151,
+   "lon": -4.7536522,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 24,
+   "lat": 50.0048352,
+   "lon": -4.7533302,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 25,
+   "lat": 50.0197614,
+   "lon": -4.4961684,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 26,
+   "lat": 50.0154624,
+   "lon": -4.4955561,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 27,
+   "lat": 50.0005193,
+   "lon": -4.7530082,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 28,
+   "lat": 49.9962035,
+   "lon": -4.7526862,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 29,
+   "lat": 50.0111634,
+   "lon": -4.4949438,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 30,
+   "lat": 50.2497905,
+   "lon": -4.5709233,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  },
+  {
+   "seq": 31,
+   "lat": 50.33,
+   "lon": -4.63,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  }
+ ],
+ "rallyPoint": {
+  "lat": 50.0315014,
+  "lon": -4.6256354,
+  "alt_m": 150.0
+ },
+ "searchArea": [
+  [
+   50.05121,
+   -4.75679
+  ],
+  [
+   50.0692,
+   -4.50321
+  ],
+  [
+   49.87135,
+   -4.47503
+  ],
+  [
+   49.86235,
+   -4.7427
+  ]
+ ],
+ "noFlyZones": [
+  [
+   [
+    50.00624,
+    -4.54547
+   ],
+   [
+    50.00624,
+    -4.43277
+   ],
+   [
+    49.91631,
+    -4.43277
+   ],
+   [
+    49.91631,
+    -4.54547
+   ]
+  ],
+  [
+   [
+    49.97027,
+    -4.68635
+   ],
+   [
+    49.97027,
+    -4.64409
+   ],
+   [
+    49.94329,
+    -4.64409
+   ],
+   [
+    49.94329,
+    -4.68635
+   ]
+  ],
+  [
+   [
+    50.24906,
+    -4.67226
+   ],
+   [
+    50.24906,
+    -4.57365
+   ],
+   [
+    50.1951,
+    -4.57365
+   ],
+   [
+    50.1951,
+    -4.67226
+   ]
+  ]
+ ],
+ "plannedLinkLoss": [],
+ "forecastWind": {
+  "east_mps": -7.07,
+  "north_mps": -7.07
+ },
+ "constraints": {
+  "nfzBuffer_m": 200.0,
+  "linkRange_m": 50000.0,
+  "trackSpacing_m": 480.0,
+  "energyReserveFraction": 0.2
+ },
+ "predicted": {
+  "distance_m": 328783.3,
+  "duration_s": 15037.0,
+  "energy_Wh": 2047.5,
+  "energyFraction": 0.5119,
+  "coverageFraction": 0.9998,
+  "outOfLinkLegs": []
+ }
+}

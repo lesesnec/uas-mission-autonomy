@@ -35,7 +35,8 @@ XY = tuple[float, float]
 LOST_LINK_TRIGGER_S = 30.0  # SYS-MA-002
 RALLY_WAIT_S = 120.0  # SYS-MA-002
 NAV_ERROR_LIMIT_M = 50.0  # SYS-MA-004
-ENERGY_MARGIN = 1.10  # SYS-MA-005: RTL energy + 10 %
+ENERGY_MARGIN = 1.10  # SYS-MA-005: RTL energy + 10 % ...
+ENERGY_FLOOR_WH = 200.0  # ... + 200 Wh (rev C, CP-002)
 DETECTION_CONFIDENCE = 0.8  # SYS-MA-006
 ORBIT_RADIUS_M = 150.0
 HOLD_RADIUS_M = 200.0
@@ -102,8 +103,13 @@ class MissionAutonomy:
         self.detection_log: list[tuple[float, XY, float, bool]] = []
         self.nav_alarm_t: float | None = None
         self._rtl_dist = 0.0
+        self._window: tuple[tuple[int, int, float], float] | None = None
+        self._silence_end_t = -math.inf
+        self._window_overrun = False
+        self.lost_link_entries: list[float] = []  # link-lost time at each LOST_LINK entry
         self.wind_est: XY = (0.0, 0.0)
         self.wind_compensation = True
+        self.wind_aware_geofence = True  # False reproduces the pre-F-5 behaviour
         self._rtl_dist_t: float | None = None
         self.root = Fallback("arbitration", [
             Guard("OPERATOR_ABORT", lambda bb: bb.abort, self._rtl("OPERATOR_ABORT")),
@@ -131,7 +137,8 @@ class MissionAutonomy:
         return self.v.observed_power_w * self._rtl_dist / self.v.p.cruise_speed / 3600 + self.v.p.landing_energy_wh
 
     def _energy_low(self, bb: Blackboard) -> bool:
-        return bb.rtl_latched == "LOW_ENERGY" or self.v.energy_wh <= ENERGY_MARGIN * self.rtl_energy_wh()
+        return (bb.rtl_latched == "LOW_ENERGY"
+                or self.v.energy_wh <= ENERGY_MARGIN * self.rtl_energy_wh() + ENERGY_FLOOR_WH)
 
     def _nav_degraded(self, bb: Blackboard) -> bool:
         if bb.rtl_latched == "NAV_DEGRADED":
@@ -142,10 +149,47 @@ class MissionAutonomy:
             return True
         return False
 
+    # ------------------------------------------------------------------ planned silence (SYS-MA-010)
+    def _update_planned_window(self, t: float) -> None:
+        """Track whether the aircraft is flying a planned link-loss window.
+
+        A window covers legs fromSeq .. toSeq-1 of the plan. It only counts while
+        the aircraft is actually flying the plan. When the aircraft leaves the
+        window, or has been in it longer than declared, the silence ends and the
+        normal 30 s lost-link timer starts from that moment.
+        """
+        on_plan = self.root.active == "MISSION"
+        leg = self._plan_follower.i - 1
+        win = next((w for w in self.plan.link_windows if w[0] <= leg < w[1]), None) if on_plan else None
+        if win is not None and self._window is None:
+            self._window = (win, t)
+        if self._window is not None:
+            (f, to, dur), t0 = self._window
+            if win != self._window[0] or t - t0 > dur:
+                self._window = None
+                self._silence_end_t = t
+                if t - t0 > dur:
+                    self._window_overrun = True
+
+    @property
+    def in_planned_window(self) -> bool:
+        return self._window is not None
+
+    def window_remaining_s(self, t: float) -> float:
+        if self._window is None:
+            return 0.0
+        (_, _, dur), t0 = self._window
+        return max(0.0, dur - (t - t0))
+
+    def link_lost_for(self, t: float) -> float:
+        if self.in_planned_window:
+            return 0.0
+        return max(0.0, t - max(self.c2.last_ground_hb, self._silence_end_t))
+
     def _lost_link(self, bb: Blackboard) -> bool:
         if bb.rtl_latched == "LOST_LINK_TIMEOUT":
             return True  # committed to return; a late link recovery does not undo that
-        if self.c2.link_lost_for(bb.t) > LOST_LINK_TRIGGER_S:
+        if self.link_lost_for(bb.t) > LOST_LINK_TRIGGER_S:
             bb.lost_link_active = True
         elif bb.lost_link_active and self.c2.link_ok:
             # SYS-MA-003: link regained -> hold for the operator, do not resume.
@@ -256,6 +300,7 @@ class MissionAutonomy:
             return
         self.c2.update(t)
         self.handle_commands()
+        self._update_planned_window(t)
 
         # DetectionManager: confidence gate, de-duplicate, report immediately.
         if self.bb.mode == "SEARCH":
@@ -273,7 +318,10 @@ class MissionAutonomy:
             mode = "LANDED"
         self._set_mode(t, mode, bb.reason)
 
-        course, _ = self.geofence.filter(self.v.est, bb.course, self.v.p.cruise_speed, self.v.est_err)
+        # Project ahead at worst-case ground speed (airspeed + wind): in a tailwind the
+        # aircraft covers more ground and turns wider than in still air (campaign finding F-5).
+        gs_max = self.v.p.cruise_speed + (math.hypot(*self.wind_est) if self.wind_aware_geofence else 0.0)
+        course, _ = self.geofence.filter(self.v.est, bb.course, gs_max, self.v.est_err)
         self.v.step(dt, self._heading_for(course, dt))
 
     def _heading_for(self, course: float, dt: float) -> float:
@@ -298,10 +346,13 @@ class MissionAutonomy:
 
     def _set_mode(self, t: float, mode: str, reason: str) -> None:
         if mode != self.bb.mode:
+            if mode == "LOST_LINK":
+                self.lost_link_entries.append(self.link_lost_for(t))
             self.c2.outbox.append(ModeChange(self.v.vid, self.c2.seq(), t, self.bb.mode, mode, reason))
             self.mode_log.append((t, mode, reason))
             self.bb.mode = mode
 
     def state_report(self, t: float) -> StateReport:
         return StateReport(self.v.vid, self.c2.seq(), t, self.v.est, self.bb.mode, self.v.energy_wh,
-                           1.0 if self.c2.link_ok else 0.0, self.v.est_err)
+                           1.0 if self.c2.link_ok else 0.0, self.v.est_err,
+                           self.in_planned_window, self.window_remaining_s(t))

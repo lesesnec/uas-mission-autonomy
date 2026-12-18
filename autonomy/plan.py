@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import jsonschema
@@ -56,6 +56,9 @@ class MissionPlan:
     link_range_m: float
     nfz_buffer_m: float
     raw: dict
+    link_windows: list[tuple[int, int, float]] = field(default_factory=list)  # (fromSeq, toSeq, duration s)
+    forecast_wind: XY = (0.0, 0.0)
+    predicted_energy_wh: float = 0.0
 
 
 def validate(doc: dict) -> None:
@@ -78,6 +81,9 @@ def from_dict(doc: dict) -> MissionPlan:
         link_range_m=doc["constraints"]["linkRange_m"],
         nfz_buffer_m=doc["constraints"]["nfzBuffer_m"],
         raw=doc,
+        link_windows=[(w["fromSeq"], w["toSeq"], w["predictedDuration_s"]) for w in doc.get("plannedLinkLoss", [])],
+        forecast_wind=(doc.get("forecastWind", {}).get("east_mps", 0.0), doc.get("forecastWind", {}).get("north_mps", 0.0)),
+        predicted_energy_wh=doc["predicted"]["energy_Wh"],
     )
 
 

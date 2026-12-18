@@ -1,8 +1,8 @@
 name: MT-4 low energy
-description: launched at 20 % energy with 50 % higher power draw - in-flight energy monitor forces return
+description: launched at 30 % energy with 50 % higher power draw - in-flight energy monitor forces return
 plans: [plans/coastal_a/coastal_a-TERN-1.json]
-duration_s: 4200
+duration_s: 4800
 seed: 1
 faults:
-  - {type: initial_energy, vehicle: TERN-1, fraction: 0.20}
+  - {type: initial_energy, vehicle: TERN-1, fraction: 0.30}
   - {type: power_multiplier, vehicle: TERN-1, value: 1.5}

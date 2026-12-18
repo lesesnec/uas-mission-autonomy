@@ -10,6 +10,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Requirement verification tests
         run: pytest -v --evidence verification/results.json
+      - name: Fault-injection campaign (60 random missions)
+        run: python -m autonomy.campaign --runs 60 --out out/campaign
       - name: Mission-thread scenarios
         run: for s in scenarios/mt*.yaml; do python -m autonomy "$s" --out out; done
       - uses: actions/upload-artifact@v4
