@@ -1,0 +1,12 @@
+name: MT-5 operator override
+description: HOLD, RESUME, GOTO across a no-fly zone, ABORT, then a RESUME that is correctly ignored
+plans: [plans/coastal_a/coastal_a-TERN-1.json]
+duration_s: 2300
+seed: 1
+commands:
+  - {t: 300, vehicle: TERN-1, kind: HOLD}
+  - {t: 400, vehicle: TERN-1, kind: RESUME}
+  - {t: 450, vehicle: TERN-1, kind: GOTO, goto: [355, -18903]}
+  - {t: 1400, vehicle: TERN-1, kind: RESUME}
+  - {t: 1500, vehicle: TERN-1, kind: ABORT}
+  - {t: 1600, vehicle: TERN-1, kind: RESUME}

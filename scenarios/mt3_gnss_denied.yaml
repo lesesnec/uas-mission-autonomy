@@ -1,0 +1,7 @@
+name: MT-3 GNSS degradation
+description: GNSS jammed 1500-2100 s mid-search - search suspended, dead-reckoning return
+plans: [plans/coastal_a/coastal_a-TERN-1.json]
+duration_s: 3400
+seed: 1
+faults:
+  - {type: gnss_denied, vehicle: TERN-1, start: 1500, end: 2100}

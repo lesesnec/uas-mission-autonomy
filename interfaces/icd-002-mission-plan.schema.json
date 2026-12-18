@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lesesnec/sar-uas-mbse/interfaces/icd-002-mission-plan.schema.json",
+  "title": "ICD-002 MissionPlan",
+  "description": "One search plan for one TERN aircraft. Produced by Mission Planning, relayed by Ground C2, executed by Mission Autonomy. See docs/04_interfaces.md.",
+  "type": "object",
+  "required": ["icd", "version", "header", "planId", "vehicleId", "launch", "waypoints", "rallyPoint", "constraints", "predicted"],
+  "additionalProperties": false,
+  "$defs": {
+    "lat": {"type": "number", "minimum": -90, "maximum": 90},
+    "lon": {"type": "number", "minimum": -180, "maximum": 180},
+    "point": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {"lat": {"$ref": "#/$defs/lat"}, "lon": {"$ref": "#/$defs/lon"}, "alt_m": {"type": "number", "minimum": 0, "maximum": 1500}}
+    },
+    "polygon": {"type": "array", "minItems": 3, "items": {"type": "array", "prefixItems": [{"$ref": "#/$defs/lat"}, {"$ref": "#/$defs/lon"}], "minItems": 2, "maxItems": 2}}
+  },
+  "properties": {
+    "icd": {"const": "ICD-002"},
+    "version": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+    "header": {
+      "type": "object",
+      "required": ["senderId", "seq", "timestamp"],
+      "properties": {"senderId": {"type": "string"}, "seq": {"type": "integer", "minimum": 0}, "timestamp": {"type": "number"}}
+    },
+    "planId": {"type": "string", "minLength": 1},
+    "vehicleId": {"type": "string", "pattern": "^TERN-[0-9]+$"},
+    "launch": {"$ref": "#/$defs/point"},
+    "waypoints": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/point"},
+          {"type": "object", "required": ["seq", "alt_m", "legType"],
+           "properties": {"seq": {"type": "integer", "minimum": 0}, "legType": {"enum": ["TRANSIT", "SEARCH", "RETURN"]}}}
+        ]
+      }
+    },
+    "rallyPoint": {"allOf": [{"$ref": "#/$defs/point"}, {"required": ["alt_m"]}]},
+    "searchArea": {"$ref": "#/$defs/polygon"},
+    "noFlyZones": {"type": "array", "items": {"$ref": "#/$defs/polygon"}},
+    "constraints": {
+      "type": "object",
+      "required": ["nfzBuffer_m", "linkRange_m", "trackSpacing_m", "energyReserveFraction"],
+      "properties": {
+        "nfzBuffer_m": {"type": "number", "minimum": 200},
+        "linkRange_m": {"type": "number", "exclusiveMinimum": 0},
+        "trackSpacing_m": {"type": "number", "exclusiveMinimum": 0},
+        "energyReserveFraction": {"type": "number", "minimum": 0.2, "maximum": 1}
+      }
+    },
+    "predicted": {
+      "type": "object",
+      "required": ["distance_m", "duration_s", "energy_Wh", "energyFraction", "coverageFraction", "outOfLinkLegs"],
+      "properties": {
+        "distance_m": {"type": "number", "minimum": 0},
+        "duration_s": {"type": "number", "minimum": 0},
+        "energy_Wh": {"type": "number", "minimum": 0},
+        "energyFraction": {"type": "number", "minimum": 0, "maximum": 0.8},
+        "coverageFraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "outOfLinkLegs": {"type": "array", "items": {"type": "integer", "minimum": 0}}
+      }
+    }
+  }
+}

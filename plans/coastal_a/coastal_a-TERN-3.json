@@ -1,0 +1,396 @@
+{
+ "icd": "ICD-002",
+ "version": "1.0",
+ "header": {
+  "senderId": "GCS-1",
+  "seq": 3,
+  "timestamp": 0.0
+ },
+ "planId": "coastal_a-TERN-3",
+ "vehicleId": "TERN-3",
+ "launch": {
+  "lat": 50.33,
+  "lon": -4.63,
+  "alt_m": 0
+ },
+ "waypoints": [
+  {
+   "seq": 0,
+   "lat": 50.33,
+   "lon": -4.63,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 1,
+   "lat": 50.2497733,
+   "lon": -4.5709883,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 2,
+   "lat": 50.24906,
+   "lon": -4.570762,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 3,
+   "lat": 49.927751,
+   "lon": -4.5483158,
+   "alt_m": 120.0,
+   "legType": "TRANSIT"
+  },
+  {
+   "seq": 4,
+   "lat": 49.9248706,
+   "lon": -4.6339831,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 5,
+   "lat": 49.9167559,
+   "lon": -4.746759,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 6,
+   "lat": 49.9234283,
+   "lon": -4.5483158,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 7,
+   "lat": 49.9191056,
+   "lon": -4.5483158,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 8,
+   "lat": 49.912444,
+   "lon": -4.7464373,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 9,
+   "lat": 49.9081321,
+   "lon": -4.7461156,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 10,
+   "lat": 49.9148265,
+   "lon": -4.5470168,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 11,
+   "lat": 49.9146042,
+   "lon": -4.546562,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 12,
+   "lat": 49.9144664,
+   "lon": -4.54547,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 13,
+   "lat": 49.9127261,
+   "lon": -4.4809232,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 14,
+   "lat": 49.9038202,
+   "lon": -4.7457939,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 15,
+   "lat": 49.8995083,
+   "lon": -4.7454722,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 16,
+   "lat": 49.908424,
+   "lon": -4.4803105,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 17,
+   "lat": 49.9041218,
+   "lon": -4.4796977,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 18,
+   "lat": 49.8951964,
+   "lon": -4.7451505,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 19,
+   "lat": 49.8908845,
+   "lon": -4.7448288,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 20,
+   "lat": 49.8998197,
+   "lon": -4.479085,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 21,
+   "lat": 49.8955176,
+   "lon": -4.4784722,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 22,
+   "lat": 49.8865726,
+   "lon": -4.7445071,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 23,
+   "lat": 49.8822607,
+   "lon": -4.7441854,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 24,
+   "lat": 49.8912155,
+   "lon": -4.4778595,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 25,
+   "lat": 49.8869133,
+   "lon": -4.4772467,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 26,
+   "lat": 49.8779487,
+   "lon": -4.7438638,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 27,
+   "lat": 49.8736368,
+   "lon": -4.7435421,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 28,
+   "lat": 49.8826112,
+   "lon": -4.4766339,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 29,
+   "lat": 49.8783091,
+   "lon": -4.4760212,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 30,
+   "lat": 49.8693249,
+   "lon": -4.7432204,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 31,
+   "lat": 49.865013,
+   "lon": -4.7428987,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 32,
+   "lat": 49.874007,
+   "lon": -4.4754084,
+   "alt_m": 120.0,
+   "legType": "SEARCH"
+  },
+  {
+   "seq": 33,
+   "lat": 49.9150008,
+   "lon": -4.5475015,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  },
+  {
+   "seq": 34,
+   "lat": 49.9156129,
+   "lon": -4.5481422,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  },
+  {
+   "seq": 35,
+   "lat": 49.91631,
+   "lon": -4.548358,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  },
+  {
+   "seq": 36,
+   "lat": 50.24906,
+   "lon": -4.570762,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  },
+  {
+   "seq": 37,
+   "lat": 50.2497733,
+   "lon": -4.5709883,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  },
+  {
+   "seq": 38,
+   "lat": 50.33,
+   "lon": -4.63,
+   "alt_m": 120.0,
+   "legType": "RETURN"
+  }
+ ],
+ "rallyPoint": {
+  "lat": 49.9703461,
+  "lon": -4.6185109,
+  "alt_m": 150.0
+ },
+ "searchArea": [
+  [
+   50.05121,
+   -4.75679
+  ],
+  [
+   50.0692,
+   -4.50321
+  ],
+  [
+   49.87135,
+   -4.47503
+  ],
+  [
+   49.86235,
+   -4.7427
+  ]
+ ],
+ "noFlyZones": [
+  [
+   [
+    50.00624,
+    -4.54547
+   ],
+   [
+    50.00624,
+    -4.43277
+   ],
+   [
+    49.91631,
+    -4.43277
+   ],
+   [
+    49.91631,
+    -4.54547
+   ]
+  ],
+  [
+   [
+    49.97027,
+    -4.68635
+   ],
+   [
+    49.97027,
+    -4.64409
+   ],
+   [
+    49.94329,
+    -4.64409
+   ],
+   [
+    49.94329,
+    -4.68635
+   ]
+  ],
+  [
+   [
+    50.24906,
+    -4.67226
+   ],
+   [
+    50.24906,
+    -4.57365
+   ],
+   [
+    50.1951,
+    -4.57365
+   ],
+   [
+    50.1951,
+    -4.67226
+   ]
+  ]
+ ],
+ "constraints": {
+  "nfzBuffer_m": 200.0,
+  "linkRange_m": 50000.0,
+  "trackSpacing_m": 480.0,
+  "energyReserveFraction": 0.2
+ },
+ "predicted": {
+  "distance_m": 355362.1,
+  "duration_s": 14214.5,
+  "energy_Wh": 1947.1,
+  "energyFraction": 0.4868,
+  "coverageFraction": 0.9982,
+  "outOfLinkLegs": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ]
+ }
+}

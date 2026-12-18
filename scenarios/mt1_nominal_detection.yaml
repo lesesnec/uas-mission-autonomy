@@ -1,0 +1,11 @@
+name: MT-1 nominal search + detection
+description: 15 m/s crosswind; person in water early in TERN-1's pattern; operator resumes after hand-off
+plans: [plans/coastal_a/coastal_a-TERN-1.json]
+duration_s: 2600
+seed: 1
+faults:
+  - {type: wind, east: 0, north: -15}
+targets:
+  - {vehicle: TERN-1, fraction: 0.03}
+commands:
+  - {t: 2300, vehicle: TERN-1, kind: RESUME}

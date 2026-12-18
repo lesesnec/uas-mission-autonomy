@@ -1,0 +1,10 @@
+# MT-4 low energy: launched at 20 % energy with 50 % higher power draw - in-flight energy monitor forces return
+
+TERN-1: TRANSIT@0s -> SEARCH@1226s -> RTL@2453s -> LANDED@3701s
+    energy left 31 Wh, min distance to no-fly zone 195 m, geofence interventions 0
+GCS alerts:
+  t= 2453.5s TERN-1  MODE            SEARCH->RTL (LOW_ENERGY)
+  t= 3701.3s TERN-1  MODE            RTL->LANDED (LOW_ENERGY)
+Commands:
+
+wrote docs/img/mt4_low_energy.png

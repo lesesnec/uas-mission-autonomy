@@ -1,0 +1,18 @@
+# MT-5 operator override: HOLD, RESUME, GOTO across a no-fly zone, ABORT, then a RESUME that is correctly ignored
+
+TERN-1: TRANSIT@0s -> HOLD@300s -> TRANSIT@400s -> HOLD@450s -> TRANSIT@1400s -> RTL@1500s -> LANDED@2273s
+    energy left 3641 Wh, min distance to no-fly zone 188 m, geofence interventions 0
+GCS alerts:
+  t=  300.4s TERN-1  MODE            TRANSIT->HOLD (OPERATOR)
+  t=  450.4s TERN-1  MODE            TRANSIT->HOLD (OPERATOR)
+  t= 1500.4s TERN-1  MODE            TRANSIT->RTL (OPERATOR_ABORT)
+  t= 2273.4s TERN-1  MODE            RTL->LANDED (OPERATOR_ABORT)
+Commands:
+  HOLD   -> TERN-1 at 300s: ACKED after 1 tx
+  RESUME -> TERN-1 at 400s: ACKED after 1 tx
+  GOTO   -> TERN-1 at 450s: ACKED after 1 tx
+  RESUME -> TERN-1 at 1400s: ACKED after 2 tx
+  ABORT  -> TERN-1 at 1500s: ACKED after 1 tx
+  RESUME -> TERN-1 at 1600s: ACKED after 1 tx
+
+wrote docs/img/mt5_operator_override.png

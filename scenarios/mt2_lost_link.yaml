@@ -1,0 +1,7 @@
+name: MT-2 lost link
+description: link lost at 600 s and never regained - rally point, 120 s wait, return to launch
+plans: [plans/coastal_a/coastal_a-TERN-1.json]
+duration_s: 3000
+seed: 1
+faults:
+  - {type: link_outage, vehicle: TERN-1, start: 600}

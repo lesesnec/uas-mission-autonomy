@@ -1,0 +1,21 @@
+# Full mission, 3 aircraft: coastal_a end to end - shows finding F-2 (TERN-3's planned out-of-range legs trigger lost-link)
+
+TERN-1: TRANSIT@0s -> SEARCH@1226s -> RTL@11633s -> LANDED@13111s
+    energy left 2286 Wh, min distance to no-fly zone 194 m, geofence interventions 0
+TERN-2: TRANSIT@0s -> SEARCH@1487s -> CONFIRM@5969s -> SEARCH@6300s -> RTL@12996s
+    energy left 2250 Wh, min distance to no-fly zone 138 m, geofence interventions 178
+TERN-3: TRANSIT@0s -> SEARCH@1824s -> LOST_LINK@8185s -> HOLD@8205s
+    energy left 2250 Wh, min distance to no-fly zone 149 m, geofence interventions 11
+GCS alerts:
+  t= 5969.0s TERN-2  DETECTION       conf 0.86
+  t= 5969.0s TERN-2  MODE            SEARCH->CONFIRM (DETECTION)
+  t= 8159.2s TERN-3  LINK_LOST       no heartbeat for 4.0 s
+  t= 8205.4s TERN-3  LINK_OK         heartbeat resumed
+  t= 8205.4s TERN-3  MODE            LOST_LINK->HOLD (LINK_REGAINED)
+  t=11633.4s TERN-1  MODE            SEARCH->RTL (NOMINAL)
+  t=12996.2s TERN-2  MODE            SEARCH->RTL (NOMINAL)
+  t=13111.0s TERN-1  MODE            RTL->LANDED (MISSION_COMPLETE)
+Commands:
+  RESUME -> TERN-2 at 6300s: ACKED after 1 tx
+
+wrote docs/img/full_mission_3_aircraft.png

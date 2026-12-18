@@ -1,0 +1,10 @@
+# MT-3 GNSS degradation: GNSS jammed 1500-2100 s mid-search - search suspended, dead-reckoning return
+
+TERN-1: TRANSIT@0s -> SEARCH@1226s -> RTL@1522s -> LANDED@2812s
+    energy left 3574 Wh, min distance to no-fly zone 195 m, geofence interventions 498
+GCS alerts:
+  t= 1522.7s TERN-1  MODE            SEARCH->RTL (NAV_DEGRADED)
+  t= 2811.7s TERN-1  MODE            RTL->LANDED (NAV_DEGRADED)
+Commands:
+
+wrote docs/img/mt3_gnss_denied.png
